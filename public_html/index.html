@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+
+<html>
+    <head>
+        <title>ESERCIZIO RIASSUNTIVO JS LOAYZA</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body>
+        <div>ESERCIZIO RIASSUNTIVO JS</div>
+        <script>
+            function CreaGestoreLibri() {
+                const libri = [];
+                const aggiungi = (titolo, isbn, prezzo) => {
+                    const libroEsistente = libri.find(libro => libro.isbn === isbn);
+                    if (libroEsistente) {
+                        return `Errore: Libro con ISBN ${isbn} già presente.`;
+                    }
+                    const nuovoLibro = {titolo: titolo, isbn: isbn, prezzo: prezzo};
+                    libri.push(nuovoLibro);
+                    return `Il libro ${titolo} è stato aggiunto`;
+                };
+                const modifica = (isbn, nuovoPrezzo) => {
+                    const indice = libri.findIndex(libro => libro.isbn === isbn);
+                    if (indice === -1) {
+                        return `Errore: Libro con ISBN ${isbn} non trovato.`;
+                    }
+                    libri[indice].prezzo = nuovoPrezzo;
+                };
+                const elimina = (isbn) => {
+                    const indice = libri.findIndex(libro => libro.isbn === isbn);
+                    if (indice === -1) {
+                        return `Errore: Libro con ISBN ${isbn} non trovato.`;
+                    }
+                    libri.splice(indice, 1);
+                    return `Libro eliminato con successo.`;
+                };
+                const stampa = (isbn) => {
+                    const indice = libri.findIndex(libro => libro.isbn === isbn);
+                    if (indice === -1) {
+                        return `Errore: Libro con ISBN ${isbn} non trovato.`;
+                    }
+                    const libro = libri[indice];
+                    return `INFO: libro ${libro.titolo}, ISBN:${libro.isbn}, prezzo:${libro.prezzo}`;
+                };
+
+                const elenco = () => {
+                    for (i = 0; i < libri.length; i++) {
+                        const libro = libri[i];
+                        elencolibri += `${i + 1}. "${libro.titolo}", ISBN: ${libro.isbn}, prezzo: ${libro.prezzo}\n`;
+                    }
+                    return elencolibri;
+                };
+                return{
+                    aggiungi: aggiungi, modifica: modifica, elimina: elimina, stampa: stampa, elenco: elenco
+                };
+            }
+            ///menu
+            const gestore = CreaGestoreLibri();
+            let continua = true;
+            while (continua) {
+                const menu = "Scegli un'opzione:\n1. Aggiungi Libro\n2. Elimina Libro\n3. Modifica Prezzo\n4. Stampa informazioni Libro\n5. Stampa elenco libri\n6. Esci";
+                const opzione = prompt(menu);
+
+                let isbn, titolo, prezzo;
+                let messaggio;
+
+                switch (opzione) {
+                    case '1':
+                        titolo = prompt("Inserisci Titolo:");
+                        isbn = prompt("Inserisci ISBN:");
+                        prezzo = parseFloat(prompt("Inserisci Prezzo:"));
+                        messaggio = gestore.aggiungi(titolo, isbn, prezzo);
+                        alert(messaggio);
+                        break;
+
+                    case '2':
+                        isbn = prompt("Inserisci ISBN del libro da eliminare:");
+                        messaggio = gestore.elimina(isbn);
+                        alert(messaggio);
+                        break;
+
+                    case '3':
+                        isbn = prompt("Inserisci ISBN del libro da modificare:");
+                        prezzo = parseFloat(prompt("Inserisci il nuovo Prezzo:"));
+                        messaggio = gestore.modifica(isbn, prezzo);
+                        alert(messaggio);
+                        break;
+
+                    case '4':
+                        isbn = prompt("Inserisci ISBN del libro da stampare:");
+                        messaggio = gestore.stampa(isbn);
+                        alert(messaggio);
+                        break;
+                    case '5':
+                        isbn = prompt("ELENCO LIBRI");
+                        messaggio = elenco;
+                        alert(messaggio);
+                        break;
+
+                    case '6':
+                        continua = false;
+                        alert("Uscita dal programma.");
+                        break;
+
+                    default:
+                        alert("Opzione non valida. Riprova.");
+                }
+            }
+        </script>
+    </body>
+</html>
